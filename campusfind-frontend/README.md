@@ -31,7 +31,7 @@
 
 - **Node.js**: v18.0.0+ (tested on Node.js v24)
 - **npm**: v9.0.0+
-- **Backend API**: The FastAPI backend must be running locally on `http://127.0.0.1:8000`
+- **Backend API**: The FastAPI backend must be running locally on `http://127.0.0.1:8002`
 
 ### 1. Installation
 
@@ -42,10 +42,10 @@ npm install
 
 ### 2. Environment Configuration
 
-Create or verify `.env` in the `campusfind-frontend` directory:
+In local development, leave `VITE_API_BASE_URL` empty in `.env` so Vite proxies `/api` and `/uploads` directly to `http://127.0.0.1:8002`. In production (e.g. Vercel), you **must** set `VITE_API_BASE_URL` in Vercel Environment Variables to your deployed backend URL (e.g. `https://your-backend.onrender.com`).
 
 ```env
-VITE_API_BASE_URL=http://127.0.0.1:8000
+VITE_API_BASE_URL=
 ```
 
 > A `.env.example` template is provided for reference.
@@ -57,7 +57,7 @@ npm run dev
 ```
 
 The frontend application will be live at:
-👉 **`http://localhost:5173`**
+👉 **`http://localhost:5175`**
 
 ### 4. Build for Production
 
@@ -175,9 +175,9 @@ campusfind-frontend/
 
 ## 🔧 Troubleshooting
 
-1. **`Network Error` or `Failed to fetch`**:
-   - Verify that the FastAPI backend is running: `http://127.0.0.1:8000/health`.
-   - Ensure `VITE_API_BASE_URL` in `.env` is set to `http://127.0.0.1:8000`.
+1. **`Network Error`, `Failed to fetch`, or `405 Method Not Allowed`**:
+   - Locally, verify that the FastAPI backend is running on `http://127.0.0.1:8002/health` and the Vite dev server is running on `http://localhost:5175`.
+   - On Vercel/production, `405 Method Not Allowed` means `VITE_API_BASE_URL` is empty, so `/api/...` requests are hitting Vercel's static frontend instead of your backend. Set `VITE_API_BASE_URL` in Vercel Project Settings -> Environment Variables and redeploy.
 
 2. **Images not displaying**:
    - The backend mounts `/uploads/items` directly. The frontend formatter `getImageUrl()` prepends `VITE_API_BASE_URL` automatically.

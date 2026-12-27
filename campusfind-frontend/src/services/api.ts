@@ -33,6 +33,7 @@ api.interceptors.response.use(
         window.location.href = '/login?expired=true';
       }
     }
+    error.message = getErrorMessage(error);
     return Promise.reject(error);
   }
 );
@@ -67,6 +68,9 @@ export const getErrorMessage = (error: unknown): string => {
     }
     if (error.response?.status === 403) {
       return 'You do not have permission to perform this action.';
+    }
+    if (error.response?.status === 405) {
+      return 'Backend API unreachable (405 Method Not Allowed). In production (Vercel), set VITE_API_BASE_URL to your deployed backend URL; locally, ensure the FastAPI backend is running on port 8002 and Vite dev server on port 5175.';
     }
     if (error.response?.status === 500) {
       return 'Internal server error. Please try again later.';

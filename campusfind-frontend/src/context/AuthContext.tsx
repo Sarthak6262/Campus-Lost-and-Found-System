@@ -55,7 +55,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       const tokenResponse = await authService.login(credentials);
       const accessToken = tokenResponse.access_token;
-      
+
       localStorage.setItem(TOKEN_KEY, accessToken);
       setToken(accessToken);
 
@@ -63,6 +63,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const userProfile = await authService.getMe();
       localStorage.setItem(USER_KEY, JSON.stringify(userProfile));
       setUser(userProfile);
+    } catch (error) {
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(USER_KEY);
+      setToken(null);
+      setUser(null);
+      throw error;
     } finally {
       setIsLoading(false);
     }

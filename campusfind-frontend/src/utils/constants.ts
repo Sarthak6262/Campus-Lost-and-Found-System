@@ -1,7 +1,13 @@
 import { ItemCategory, ItemStatus, ItemType } from '../types/item';
 import { ClaimStatus } from '../types/claim';
 
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
+const rawApiBaseUrl = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
+const isLocalHost =
+  typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
+export const API_BASE_URL =
+  rawApiBaseUrl || (!import.meta.env.DEV && isLocalHost ? 'http://127.0.0.1:8002' : '');
 
 export const CATEGORIES: { label: string; value: ItemCategory }[] = [
   { label: 'Electronics', value: 'ELECTRONICS' },

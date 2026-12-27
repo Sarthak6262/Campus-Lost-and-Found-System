@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   Search,
   PlusCircle,
@@ -25,6 +25,7 @@ import { ErrorState } from '../../components/common/ErrorState';
 
 export const DashboardPage: React.FC = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [items, setItems] = useState<Item[]>([]);
   const [claims, setClaims] = useState<Claim[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -218,7 +219,7 @@ export const DashboardPage: React.FC = () => {
             description="You haven't reported any lost or found items. Get started right away if you lost or found something on campus."
             action={{
               label: 'Report Lost Item',
-              onClick: () => {},
+              onClick: () => navigate('/items/report-lost'),
             }}
           />
         ) : (

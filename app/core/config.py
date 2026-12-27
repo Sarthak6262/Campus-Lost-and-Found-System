@@ -37,7 +37,7 @@ class Settings(BaseSettings):
     ADMIN_STUDENT_ID: str = "ADMIN001"
 
     # CORS
-    CORS_ORIGINS: str = "http://localhost:3000,http://localhost:5173"
+    CORS_ORIGINS: str = "http://localhost:3000,http://localhost:5173,http://localhost:5175,http://127.0.0.1:5175"
 
     # File Upload
     UPLOAD_DIR: str = "uploads/items"

@@ -105,8 +105,8 @@ async def lifespan(app: FastAPI):
 
     ensure_upload_dir()
 
-    logger.info("Swagger UI:  http://localhost:8000/docs")
-    logger.info("ReDoc:       http://localhost:8000/redoc")
+    logger.info("Swagger UI:  /docs (e.g. http://127.0.0.1:8002/docs)")
+    logger.info("ReDoc:       /redoc (e.g. http://127.0.0.1:8002/redoc)")
     logger.info("Admin login: %s / %s", settings.ADMIN_EMAIL, settings.ADMIN_PASSWORD)
     logger.info("=" * 60)
 
@@ -173,13 +173,13 @@ app.include_router(admin.router)
 # Static Files (uploaded images)
 # ------------------------------------------------------------------ #
 
-# Mount the uploads directory for serving images
-if os.path.exists(settings.UPLOAD_DIR):
-    app.mount(
-        f"/{settings.UPLOAD_DIR}",
-        StaticFiles(directory=settings.UPLOAD_DIR),
-        name="uploads",
-    )
+# Ensure upload directory exists before mounting static files
+os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
+app.mount(
+    f"/{settings.UPLOAD_DIR}",
+    StaticFiles(directory=settings.UPLOAD_DIR),
+    name="uploads",
+)
 
 
 
