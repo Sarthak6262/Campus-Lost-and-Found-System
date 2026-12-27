@@ -10,6 +10,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _DEFAULT_MYSQL_URL = "mysql+pymysql://root:password@localhost:3306/campus_lost_found"
 _DATA_DIR = os.environ.get("DATA_DIR", "").strip()
+if _DATA_DIR:
+    os.makedirs(_DATA_DIR, exist_ok=True)
 
 
 class Settings(BaseSettings):
