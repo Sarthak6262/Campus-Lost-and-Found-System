@@ -3,6 +3,9 @@
 > **"Lost Something? Find It on Campus."**
 > Modern, responsive Single Page Application (SPA) for the Campus Lost & Found Management System, connecting directly to the verified FastAPI backend.
 
+- **Live Website (Embarko):** https://campusfind.embarko.app
+- **Live Backend API (Embarko):** https://campusfind-api.embarko.app
+
 ---
 
 ## 📖 Overview

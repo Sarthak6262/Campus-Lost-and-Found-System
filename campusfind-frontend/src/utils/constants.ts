@@ -6,8 +6,15 @@ const isLocalHost =
   typeof window !== 'undefined' &&
   (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
 
+export const PRODUCTION_API_BASE_URL = 'https://campusfind-api.embarko.app';
+
 export const API_BASE_URL =
-  rawApiBaseUrl || (!import.meta.env.DEV && isLocalHost ? 'http://127.0.0.1:8002' : '');
+  rawApiBaseUrl ||
+  (import.meta.env.DEV
+    ? ''
+    : isLocalHost
+      ? 'http://127.0.0.1:8002'
+      : PRODUCTION_API_BASE_URL);
 
 export const CATEGORIES: { label: string; value: ItemCategory }[] = [
   { label: 'Electronics', value: 'ELECTRONICS' },

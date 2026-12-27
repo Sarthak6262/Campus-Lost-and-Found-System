@@ -1,5 +1,8 @@
 # CAMPUSFIND — Campus Lost & Found Management System
 
+- **Live Website (Embarko):** https://campusfind.embarko.app
+- **Live Backend API (Embarko):** https://campusfind-api.embarko.app ([Swagger Docs](https://campusfind-api.embarko.app/docs))
+
 CAMPUSFIND is a modern, production-grade, RESTful backend API built for college campuses to manage lost and found items. It enables students to report lost or found property, search and filter listings, discover automated matches between lost and found items, and submit verified ownership claims with proof. Administrators can supervise users, review claims, monitor resolution statistics, and manage inventory via a dedicated admin portal.
 
 ---

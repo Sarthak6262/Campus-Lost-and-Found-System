@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/api/:path*",
+      "destination": "https://campusfind-api.embarko.app/api/:path*"
+    },
+    {
+      "source": "/uploads/:path*",
+      "destination": "https://campusfind-api.embarko.app/uploads/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
