@@ -2,10 +2,14 @@
 Application configuration using Pydantic Settings.
 All settings are loaded from environment variables or .env file.
 """
+import os
 from functools import lru_cache
 from typing import List
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+_DEFAULT_MYSQL_URL = "mysql+pymysql://root:password@localhost:3306/campus_lost_found"
+_DATA_DIR = os.environ.get("DATA_DIR", "").strip()
 
 
 class Settings(BaseSettings):
@@ -22,8 +26,12 @@ class Settings(BaseSettings):
     APP_VERSION: str = "1.0.0"
     DEBUG: bool = False
 
-    # Database
-    DATABASE_URL: str = "mysql+pymysql://root:password@localhost:3306/campus_lost_found"
+    # Database (uses DATA_DIR SQLite automatically on Embarko when DATABASE_URL is unset)
+    DATABASE_URL: str = (
+        f"sqlite:///{os.path.join(_DATA_DIR, 'campusfind.db')}"
+        if _DATA_DIR
+        else _DEFAULT_MYSQL_URL
+    )
 
     # JWT
     JWT_SECRET_KEY: str = "change-this-in-production"
@@ -40,7 +48,11 @@ class Settings(BaseSettings):
     CORS_ORIGINS: str = "http://localhost:3000,http://localhost:5173,http://localhost:5175,http://127.0.0.1:5175"
 
     # File Upload
-    UPLOAD_DIR: str = "uploads/items"
+    UPLOAD_DIR: str = (
+        os.path.join(_DATA_DIR, "uploads", "items")
+        if _DATA_DIR
+        else "uploads/items"
+    )
     MAX_FILE_SIZE_MB: int = 5
 
     @property

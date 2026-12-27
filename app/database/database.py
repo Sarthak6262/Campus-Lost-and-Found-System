@@ -1,5 +1,6 @@
 """
 Database engine, session factory, and session dependency.
+Supports both MySQL/PostgreSQL and SQLite (used in tests and Embarko DATA_DIR).
 """
 import logging
 
@@ -10,15 +11,30 @@ from app.core.config import settings
 
 logger = logging.getLogger(__name__)
 
-# Create the SQLAlchemy engine
-engine = create_engine(
-    settings.DATABASE_URL,
-    pool_pre_ping=True,       # Verify connections before use
-    pool_recycle=3600,        # Recycle connections every hour
-    pool_size=10,             # Connection pool size
-    max_overflow=20,          # Max extra connections beyond pool_size
-    echo=settings.DEBUG,      # Log SQL in debug mode
-)
+_is_sqlite = settings.DATABASE_URL.startswith("sqlite")
+
+if _is_sqlite:
+    engine = create_engine(
+        settings.DATABASE_URL,
+        connect_args={"check_same_thread": False},
+        echo=settings.DEBUG,
+    )
+
+    @event.listens_for(engine, "connect")
+    def _set_sqlite_pragmas(dbapi_conn, _connection_record):
+        cursor = dbapi_conn.cursor()
+        cursor.execute("PRAGMA journal_mode=WAL")
+        cursor.execute("PRAGMA foreign_keys=ON")
+        cursor.close()
+else:
+    engine = create_engine(
+        settings.DATABASE_URL,
+        pool_pre_ping=True,       # Verify connections before use
+        pool_recycle=3600,        # Recycle connections every hour
+        pool_size=10,             # Connection pool size
+        max_overflow=20,          # Max extra connections beyond pool_size
+        echo=settings.DEBUG,      # Log SQL in debug mode
+    )
 
 # Session factory
 SessionLocal = sessionmaker(

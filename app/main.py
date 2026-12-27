@@ -73,6 +73,20 @@ def seed_admin() -> None:
             logger.info("Initial admin account created: %s", settings.ADMIN_EMAIL)
         else:
             logger.info("Admin account already exists — skipping seed")
+
+        # Ensure demo student account exists for Quick Demo login (skip during pytest runs)
+        if not settings.DATABASE_URL.endswith("test_campusfind.db"):
+            if not repo.get_by_email("student@example.com") and not repo.get_by_student_id("DEMO001"):
+                repo.create(
+                    student_id="DEMO001",
+                    name="Demo Student",
+                    email="student@example.com",
+                    phone="9876543210",
+                    password_hash=hash_password("Password@123"),
+                    department="Computer Science & Engineering",
+                    role=UserRole.STUDENT,
+                )
+                logger.info("Demo student account created: student@example.com")
     except Exception as e:
         logger.error("Failed to seed admin account: %s", str(e))
     finally:
@@ -139,8 +153,8 @@ app = FastAPI(
 # CORS Middleware
 # ------------------------------------------------------------------ #
 
-# Allow any localhost/127.0.0.1 port and any Vercel deployment (*.vercel.app)
-cors_origin_regex = r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$|^https://.*\.vercel\.app$"
+# Allow any localhost/127.0.0.1 port, Vercel (*.vercel.app), and Embarko (*.embarko.app)
+cors_origin_regex = r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$|^https://.*\.(vercel\.app|embarko\.app)$"
 if "*" in settings.cors_origins_list:
     cors_origin_regex = r".*"
 
@@ -176,7 +190,7 @@ app.include_router(admin.router)
 # Ensure upload directory exists before mounting static files
 os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
 app.mount(
-    f"/{settings.UPLOAD_DIR}",
+    "/uploads/items",
     StaticFiles(directory=settings.UPLOAD_DIR),
     name="uploads",
 )

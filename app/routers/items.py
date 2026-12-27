@@ -340,7 +340,7 @@ async def upload_item_image(
     async with aiofiles.open(file_path, "wb") as f:
         await f.write(content)
 
-    image_url = f"/{settings.UPLOAD_DIR}/{unique_filename}"
+    image_url = f"/uploads/items/{unique_filename}"
 
     item_service = ItemService(db)
     item = item_service.update_item_image(item_id, image_url, current_user)
